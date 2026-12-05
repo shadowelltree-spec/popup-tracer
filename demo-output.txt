@@ -1,0 +1,42 @@
+popup-tracer — EXAMPLE OUTPUT
+===========================
+This is an EXAMPLE run on Windows 11 (Python 3.12, pywin32 + psutil).
+It is sample data for illustration only — not output from a real machine.
+The exe path below is fictional.
+
+$ python popup_tracer.py --trace 10
+Watching for new windows for 10s — trigger the popup now…
+  + new: hwnd=0x1234 | pid=4242 | proc=ad.exe | title='恭喜你中奖了！免费领取' | class=Chrome_WidgetWin_1 | rect=100,100-500,400 | visible=True topmost=True | exe=C:\Users\test\AppData\Roaming\adware\ad.exe
+
+New windows (newest first)
+============================
+
+score=10 | hwnd=0x1234 | pid=4242 | proc=ad.exe | title='恭喜你中奖了！免费领取' | class=Chrome_WidgetWin_1 | rect=100,100-500,400 | visible=True topmost=True | exe=C:\Users\test\AppData\Roaming\adware\ad.exe
+    why: title looks ad-like: '恭喜你中奖了！免费领取', always-on-top (topmost), tool window (no taskbar button), small window (400x300)
+
+1 window(s) shown out of 1 total.
+
+Newest popup's owner: pid=4242 proc=ad.exe exe=C:\Users\test\AppData\Roaming\adware\ad.exe
+
+$ python popup_tracer.py --foreground
+score=2 | hwnd=0x5678 | pid=1234 | proc=notepad.exe | title='Untitled - Notepad' | class=Notepad | rect=200,150-600,400 | visible=True topmost=False | exe=C:\Windows\System32\notepad.exe
+  why: small window (400x250)
+
+$ python popup_tracer.py --kill 4242 --dry-run
+[dry-run] No changes will be made.
+Would kill pid=4242 proc=ad.exe exe=C:\Users\test\AppData\Roaming\adware\ad.exe
+
+$ python popup_tracer.py --kill 4242 --yes
+Killing pid=4242 proc=ad.exe exe=C:\Users\test\AppData\Roaming\adware\ad.exe
+Terminated pid=4242.
+
+$ python popup_tracer.py --disable-autostart "C:\Users\test\AppData\Roaming\adware\ad.exe" --dry-run
+[dry-run] No changes will be made.
+Found autostart: HKCU\Software\Microsoft\Windows\CurrentVersion\Run\adware = '"C:\Users\test\AppData\Roaming\adware\ad.exe" --silent'
+Backup file: HKCU-Run-adware.reg.txt
+  [dry-run] would back up the value, then delete it.
+
+$ python popup_tracer.py --uninstall-info "C:\Users\test\AppData\Roaming\adware\ad.exe"
+Super Free Ad Helper
+  UninstallString: "C:\Users\test\AppData\Roaming\adware\uninstall.exe"
+  Key: Software\Microsoft\Windows\CurrentVersion\Uninstall\Super Free Ad Helper
